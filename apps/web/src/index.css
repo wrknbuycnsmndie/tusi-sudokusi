@@ -1,0 +1,57 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --background: 210 40% 98%;
+  --foreground: 217 33% 17%;
+  --card: 0 0% 100%;
+  --card-foreground: 217 33% 17%;
+  --primary: 214 84% 56%;
+  --primary-foreground: 0 0% 100%;
+  --accent: 45 93% 47%;
+  --accent-foreground: 35 100% 10%;
+  --muted: 212 26% 91%;
+  --muted-foreground: 215 16% 45%;
+  --destructive: 0 72% 51%;
+  --destructive-foreground: 0 0% 100%;
+  --border: 214 22% 82%;
+  --radius: 0.7rem;
+}
+
+[data-theme="dark"] {
+  --background: 224 25% 10%;
+  --foreground: 210 30% 94%;
+  --card: 224 22% 14%;
+  --card-foreground: 210 30% 94%;
+  --primary: 204 94% 58%;
+  --primary-foreground: 217 33% 14%;
+  --accent: 42 95% 55%;
+  --accent-foreground: 220 25% 8%;
+  --muted: 220 17% 20%;
+  --muted-foreground: 214 15% 70%;
+  --destructive: 0 80% 60%;
+  --destructive-foreground: 0 0% 100%;
+  --border: 220 14% 25%;
+}
+
+* {
+  @apply border-border;
+}
+
+body {
+  @apply bg-background text-foreground antialiased;
+  font-family: "Avenir Next", "Segoe UI", sans-serif;
+  min-height: 100dvh;
+  margin: 0;
+}
+
+#root {
+  min-height: 100dvh;
+}
+
+.safe-page {
+  padding-left: max(1rem, env(safe-area-inset-left));
+  padding-right: max(1rem, env(safe-area-inset-right));
+  padding-bottom: max(1rem, env(safe-area-inset-bottom));
+}
