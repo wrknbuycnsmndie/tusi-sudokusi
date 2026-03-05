@@ -1,0 +1,26 @@
+{
+  "name": "tusi-sudokusi",
+  "private": true,
+  "type": "module",
+  "workspaces": [
+    "apps/*",
+    "packages/*",
+    "tooling/*"
+  ],
+  "scripts": {
+    "dev": "bun run --cwd ./apps/web dev",
+    "build": "bun run --cwd ./packages/domain build && bun run --cwd ./packages/storage build && bun run --cwd ./packages/ui build && bun run --cwd ./apps/web build",
+    "test": "bun run --cwd ./packages/domain test && bun run --cwd ./packages/storage test && bun run --cwd ./packages/ui test && bun run --cwd ./apps/web test",
+    "lint": "bun run --cwd ./packages/domain lint && bun run --cwd ./packages/storage lint && bun run --cwd ./packages/ui lint && bun run --cwd ./apps/web lint",
+    "typecheck": "bun run --cwd ./packages/domain typecheck && bun run --cwd ./packages/storage typecheck && bun run --cwd ./packages/ui typecheck && bun run --cwd ./apps/web typecheck"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.39.1",
+    "@typescript-eslint/eslint-plugin": "^8.39.1",
+    "@typescript-eslint/parser": "^8.39.1",
+    "eslint": "^9.16.0",
+    "eslint-plugin-react-hooks": "^5.1.0",
+    "eslint-plugin-react-refresh": "^0.4.14",
+    "typescript": "^5.8.3"
+  }
+}
