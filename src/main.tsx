@@ -1,0 +1,20 @@
+import { StrictMode } from "react";
+import { createRoot } from "react-dom/client";
+import { registerSW } from "virtual:pwa-register";
+import App from "./App";
+import { useGameStore } from "./store/game-store";
+import "./index.css";
+
+registerSW({ immediate: true });
+useGameStore.getState().bootstrap();
+
+const container = document.getElementById("root");
+if (!container) {
+  throw new Error("Root container not found.");
+}
+
+createRoot(container).render(
+  <StrictMode>
+    <App />
+  </StrictMode>
+);

@@ -4,81 +4,33 @@
   "workspaces": {
     "": {
       "name": "tusi-sudokusi",
-      "devDependencies": {
-        "@eslint/js": "^9.39.1",
-        "@typescript-eslint/eslint-plugin": "^8.39.1",
-        "@typescript-eslint/parser": "^8.39.1",
-        "eslint": "^9.16.0",
-        "eslint-plugin-react-hooks": "^5.1.0",
-        "eslint-plugin-react-refresh": "^0.4.14",
-        "typescript": "^5.8.3",
-      },
-    },
-    "apps/web": {
-      "name": "@sudoku/web",
-      "version": "0.0.0",
       "dependencies": {
         "@radix-ui/react-dialog": "^1.1.14",
         "@radix-ui/react-switch": "^1.2.6",
-        "@sudoku/domain": "workspace:*",
-        "@sudoku/storage": "workspace:*",
-        "@sudoku/ui": "workspace:*",
+        "clsx": "^2.1.1",
         "react": "^19.1.0",
         "react-dom": "^19.1.0",
+        "tailwind-merge": "^3.3.1",
         "workbox-window": "^7.3.0",
         "zustand": "^5.0.8",
       },
       "devDependencies": {
+        "@eslint/js": "^9.39.1",
         "@types/react": "^19.1.8",
         "@types/react-dom": "^19.1.6",
+        "@typescript-eslint/eslint-plugin": "^8.39.1",
+        "@typescript-eslint/parser": "^8.39.1",
         "@vitejs/plugin-react": "^5.0.0",
         "autoprefixer": "^10.4.21",
+        "eslint": "^9.16.0",
+        "eslint-plugin-react-hooks": "^5.1.0",
+        "eslint-plugin-react-refresh": "^0.4.14",
         "postcss": "^8.5.6",
         "tailwindcss": "^3.4.17",
         "typescript": "^5.8.3",
         "vite": "^7.0.4",
         "vite-plugin-pwa": "^1.0.2",
       },
-    },
-    "packages/domain": {
-      "name": "@sudoku/domain",
-      "version": "0.0.0",
-      "devDependencies": {
-        "@sudoku/eslint-config": "workspace:*",
-      },
-    },
-    "packages/storage": {
-      "name": "@sudoku/storage",
-      "version": "0.0.0",
-      "dependencies": {
-        "@sudoku/domain": "workspace:*",
-      },
-      "devDependencies": {
-        "@sudoku/eslint-config": "workspace:*",
-      },
-    },
-    "packages/ui": {
-      "name": "@sudoku/ui",
-      "version": "0.0.0",
-      "dependencies": {
-        "clsx": "^2.1.1",
-        "tailwind-merge": "^3.3.1",
-      },
-      "devDependencies": {
-        "@sudoku/eslint-config": "workspace:*",
-      },
-    },
-    "tooling/eslint-config": {
-      "name": "@sudoku/eslint-config",
-      "version": "0.0.0",
-      "peerDependencies": {
-        "eslint": "^9.16.0",
-        "typescript": "^5.8.3",
-      },
-    },
-    "tooling/tsconfig": {
-      "name": "@sudoku/tsconfig",
-      "version": "0.0.0",
     },
   },
   "packages": {
@@ -469,18 +421,6 @@
     "@rollup/rollup-win32-x64-gnu": ["@rollup/rollup-win32-x64-gnu@4.59.0", "", { "os": "win32", "cpu": "x64" }, "sha512-laBkYlSS1n2L8fSo1thDNGrCTQMmxjYY5G0WFWjFFYZkKPjsMBsgJfGf4TLxXrF6RyhI60L8TMOjBMvXiTcxeA=="],
 
     "@rollup/rollup-win32-x64-msvc": ["@rollup/rollup-win32-x64-msvc@4.59.0", "", { "os": "win32", "cpu": "x64" }, "sha512-2HRCml6OztYXyJXAvdDXPKcawukWY2GpR5/nxKp4iBgiO3wcoEGkAaqctIbZcNB6KlUQBIqt8VYkNSj2397EfA=="],
-
-    "@sudoku/domain": ["@sudoku/domain@workspace:packages/domain"],
-
-    "@sudoku/eslint-config": ["@sudoku/eslint-config@workspace:tooling/eslint-config"],
-
-    "@sudoku/storage": ["@sudoku/storage@workspace:packages/storage"],
-
-    "@sudoku/tsconfig": ["@sudoku/tsconfig@workspace:tooling/tsconfig"],
-
-    "@sudoku/ui": ["@sudoku/ui@workspace:packages/ui"],
-
-    "@sudoku/web": ["@sudoku/web@workspace:apps/web"],
 
     "@surma/rollup-plugin-off-main-thread": ["@surma/rollup-plugin-off-main-thread@2.2.3", "", { "dependencies": { "ejs": "^3.1.6", "json5": "^2.2.0", "magic-string": "^0.25.0", "string.prototype.matchall": "^4.0.6" } }, "sha512-lR8q/9W7hZpMWweNiAKU7NQerBnzQQLvi8qnTDU/fxItPhtZVMbPV3lbCwjhIlNBe9Bbr5V+KHshvWmVSG9cxQ=="],
 
