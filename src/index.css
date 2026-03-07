@@ -3,36 +3,36 @@
 @tailwind utilities;
 
 :root {
-  --background: 210 40% 98%;
-  --foreground: 217 33% 17%;
-  --card: 0 0% 100%;
-  --card-foreground: 217 33% 17%;
-  --primary: 214 84% 56%;
+  --background: 42 45% 97%;
+  --foreground: 145 18% 18%;
+  --card: 36 44% 99%;
+  --card-foreground: 145 18% 18%;
+  --primary: 341 74% 56%;
   --primary-foreground: 0 0% 100%;
-  --accent: 45 93% 47%;
-  --accent-foreground: 35 100% 10%;
-  --muted: 212 26% 91%;
-  --muted-foreground: 215 16% 45%;
+  --accent: 95 42% 44%;
+  --accent-foreground: 42 50% 96%;
+  --muted: 88 25% 90%;
+  --muted-foreground: 145 12% 35%;
   --destructive: 0 72% 51%;
   --destructive-foreground: 0 0% 100%;
-  --border: 214 22% 82%;
+  --border: 92 20% 78%;
   --radius: 0.7rem;
 }
 
 [data-theme="dark"] {
-  --background: 224 25% 10%;
-  --foreground: 210 30% 94%;
-  --card: 224 22% 14%;
-  --card-foreground: 210 30% 94%;
-  --primary: 204 94% 58%;
-  --primary-foreground: 217 33% 14%;
-  --accent: 42 95% 55%;
-  --accent-foreground: 220 25% 8%;
-  --muted: 220 17% 20%;
-  --muted-foreground: 214 15% 70%;
-  --destructive: 0 80% 60%;
+  --background: 128 16% 10%;
+  --foreground: 36 44% 93%;
+  --card: 128 14% 14%;
+  --card-foreground: 36 44% 93%;
+  --primary: 341 78% 66%;
+  --primary-foreground: 340 40% 14%;
+  --accent: 95 45% 58%;
+  --accent-foreground: 120 25% 12%;
+  --muted: 128 10% 22%;
+  --muted-foreground: 95 18% 73%;
+  --destructive: 0 74% 62%;
   --destructive-foreground: 0 0% 100%;
-  --border: 220 14% 25%;
+  --border: 126 9% 30%;
 }
 
 * {
@@ -55,3 +55,56 @@ body {
   padding-right: max(1rem, env(safe-area-inset-right));
   padding-bottom: max(1rem, env(safe-area-inset-bottom));
 }
+
+.win-confetti {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.win-confetti-fullscreen {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+}
+
+.win-confetti-piece {
+  position: absolute;
+  left: var(--x);
+  top: -20px;
+  width: 7px;
+  height: 13px;
+  border-radius: 2px;
+  background: var(--color);
+  opacity: 0;
+  transform: translateX(-50%) rotate(0deg) scale(var(--scale));
+  animation-name: confetti-fall;
+  animation-duration: var(--duration);
+  animation-delay: var(--delay);
+  animation-iteration-count: infinite;
+  animation-fill-mode: both;
+  animation-timing-function: cubic-bezier(0.12, 0.72, 0.22, 1);
+}
+
+@keyframes confetti-fall {
+  0% {
+    opacity: 0;
+    transform: translateX(-50%) translateY(-16px) rotate(0deg) scale(var(--scale));
+  }
+  12% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translateX(calc(-50% + var(--drift))) translateY(var(--fall)) rotate(var(--spin)) scale(var(--scale));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .win-confetti-piece {
+    animation: none;
+    opacity: 0;
+  }
+}
+
