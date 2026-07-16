@@ -1,4 +1,4 @@
-import { expect, test } from "bun:test";
+import { expect, test } from "vitest";
 import { formatElapsed } from "./time";
 
 test("formatElapsed returns mm:ss", () => {
