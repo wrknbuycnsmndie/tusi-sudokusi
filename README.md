@@ -13,16 +13,16 @@ Without a complex infrastructure or a "serious product" - just a convenient offl
 ## Launch
 
 ```bash
-bun install
-bun run dev
+pnpm install
+pnpm dev
 ```
 
 ## Useful commands
 
 ```bash
-bun run lint
-bun run test
-bun run build
+pnpm lint
+pnpm test
+pnpm build
 ```
 
 ## Installing on iPhone

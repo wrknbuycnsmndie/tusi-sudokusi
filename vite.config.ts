@@ -11,7 +11,7 @@ export default defineConfig({
       manifest: {
         name: "Tusi Sudokusi",
         short_name: "Sudokusi",
-        description: "Offline-first Sudoku PWA built with Bun.",
+        description: "Offline-first Sudoku PWA built with Node.js.",
         display: "standalone",
         start_url: "/",
         scope: "/",
